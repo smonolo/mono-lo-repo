@@ -19,36 +19,36 @@ const handleClearError = () => {
 <template>
   <div>
     <NuxtLayout>
-      <div class="space-y-8 md:px-[50px]">
+      <div class="space-y-8 px-6 py-12 sm:px-10">
         <div class="space-y-4">
           <a
             :href="`https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/${error.statusCode}`"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-heading block w-fit text-6xl font-semibold hover:underline"
+            class="block w-fit font-mono text-5xl font-bold tracking-tight text-fg hover:underline"
           >
             {{ error.statusCode }}
           </a>
-          <p class="text-gray-300">
+          <p class="text-[16px] leading-relaxed text-muted">
             It looks like something went wrong. If the problem is unexpected,
             please reach out to me so I can take a look. Otherwise, you can try
             refreshing the page or going back to the previous page.
           </p>
           <button
-            class="text-sm-blue cursor-pointer font-medium hover:underline"
+            class="text-[14px] font-medium text-fg underline-offset-4 hover:underline"
             @click="showErrorDetails = !showErrorDetails"
           >
             {{ showErrorDetails ? 'Hide' : 'Show' }} error details
           </button>
           <p
             v-if="showErrorDetails"
-            class="rounded-lg border border-gray-700 bg-gray-800 p-4 font-mono text-sm text-gray-300"
+            class="rounded-[0.75rem] border border-border bg-surface p-4 font-mono text-[13.5px] text-muted"
           >
             {{ error.message }}
           </p>
         </div>
         <button
-          class="bg-sm-blue text-sm-black hover:bg-sm-blue/90 w-full cursor-pointer rounded-lg px-3 py-2 font-medium transition-colors"
+          class="inline-flex h-10 w-full items-center justify-center rounded-[0.75rem] border border-transparent bg-fg px-4 text-[14px] font-medium text-fg-inverse transition-opacity outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-border-strong"
           @click="handleClearError"
         >
           Got it, take me back home

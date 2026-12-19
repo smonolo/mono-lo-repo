@@ -15,7 +15,7 @@ const socials = [
 
 <template>
   <footer
-    class="flex w-full max-w-full items-center justify-between gap-4 px-4 py-8 md:mx-auto md:max-w-[600px] md:px-0"
+    class="flex w-full items-center justify-between gap-4 border-t border-border px-6 py-6 sm:px-10"
   >
     <div class="flex items-center gap-x-3">
       <a
@@ -25,16 +25,17 @@ const socials = [
         target="_blank"
         rel="noopener noreferrer"
         :aria-label="social.name"
-        class="leading-0 text-gray-400 transition-colors hover:text-white"
+        class="leading-0 text-muted transition-colors hover:text-fg"
       >
-        <Icon :name="social.icon" />
+        <Icon :name="social.icon" class="size-4" />
       </a>
     </div>
-    <p class="text-sm text-gray-300 underline hover:text-white">
+    <p class="text-[14px] text-muted transition-colors hover:text-fg">
       <a
         href="https://git.new/monorepo?ref=smnl.dev"
         target="_blank"
         rel="noopener noreferrer"
+        class="hover:underline"
       >
         GitHub
       </a>

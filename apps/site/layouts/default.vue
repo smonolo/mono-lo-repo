@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import Footer from '~/components/layout/Footer.vue'
+import Header from '~/components/layout/Header.vue'
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col justify-between gap-y-36">
-    <div class="max-w-full px-4 pt-12 md:mx-auto md:max-w-[700px] md:px-0">
-      <main>
+  <div class="overflow-x-clip">
+    <div
+      class="mx-auto flex min-h-screen w-full max-w-[700px] flex-col border-border bg-canvas md:border-x"
+    >
+      <Header />
+      <main class="flex-1">
         <slot />
       </main>
+      <Footer />
     </div>
-    <Footer />
   </div>
 </template>

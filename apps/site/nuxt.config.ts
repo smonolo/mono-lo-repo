@@ -57,11 +57,12 @@ export default defineNuxtConfig({
   },
   fonts: {
     defaults: {
-      weights: [400, 500, 600, 700, 800],
+      weights: [400, 500, 600, 700],
     },
     families: [
-      // Self-hosted (not on Google Fonts yet). Keep filename as GeistSerif —
-      // `geist-serif.*` also registers as family `Geist` via @nuxt/fonts local.
+      { name: 'Geist', provider: 'google' },
+      { name: 'Geist Mono', provider: 'google' },
+      // Self-hosted (not on Google Fonts yet).
       { name: 'Geist Serif', src: '/fonts/GeistSerif.woff2', weight: 400 },
     ],
   },
@@ -72,10 +73,10 @@ export default defineNuxtConfig({
         lang: 'en',
       },
       bodyAttrs: {
-        class: 'font-display bg-sm-black text-white',
+        class: 'font-sans bg-canvas text-fg antialiased',
       },
       meta: [
-        { name: 'theme-color', content: '#121215' },
+        { name: 'theme-color', content: '#111111' },
         {
           name: 'description',
           content:
