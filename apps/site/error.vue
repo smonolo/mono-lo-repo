@@ -19,7 +19,11 @@ const handleClearError = () => {
 <template>
   <div>
     <NuxtLayout>
-      <div class="space-y-8 px-6 py-12 sm:px-10">
+      <SectionBand
+        label="error section"
+        class="flex-1"
+        content-class="space-y-8 px-6 py-12 sm:px-10"
+      >
         <div class="space-y-4">
           <a
             :href="`https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/${error.statusCode}`"
@@ -53,7 +57,7 @@ const handleClearError = () => {
         >
           Got it, take me back home
         </button>
-      </div>
+      </SectionBand>
     </NuxtLayout>
   </div>
 </template>

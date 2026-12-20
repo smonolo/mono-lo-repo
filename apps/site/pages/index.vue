@@ -18,17 +18,22 @@ const showResumeSiteWarning = () => {
 
 <template>
   <div>
-    <hgroup class="space-y-2 px-6 py-8 sm:px-10 sm:py-10">
-      <h1
-        class="font-heading text-[32px] leading-tight font-bold tracking-[-0.5px] text-fg"
-      >
-        Hi there, I'm Stefano.
-      </h1>
-      <p class="text-[16px] leading-relaxed text-muted">
-        I'm a software engineer passionate about technology, gaming, transport,
-        and emergency response.
-      </p>
-    </hgroup>
+    <SectionBand
+      label="intro section"
+      content-class="px-6 py-8 sm:px-10 sm:py-10"
+    >
+      <hgroup class="space-y-2">
+        <h1
+          class="font-heading text-[32px] leading-tight font-bold tracking-[-0.5px] text-fg"
+        >
+          Hi there, I'm Stefano.
+        </h1>
+        <p class="text-[16px] leading-relaxed text-muted">
+          I'm a software engineer passionate about technology, gaming, transport,
+          and emergency response.
+        </p>
+      </hgroup>
+    </SectionBand>
 
     <BannerBand
       color="var(--brand)"
@@ -42,7 +47,10 @@ const showResumeSiteWarning = () => {
       />
     </BannerBand>
 
-    <div class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10">
+    <SectionBand
+      label="work section"
+      content-class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10"
+    >
       <p>
         I work as a software engineer at
         <a
@@ -67,7 +75,7 @@ const showResumeSiteWarning = () => {
         ideas, work through unfamiliar problems, and take some of the repetition
         out of building software.
       </p>
-    </div>
+    </SectionBand>
 
     <BannerBand
       color="#a855f7"
@@ -113,7 +121,10 @@ const showResumeSiteWarning = () => {
       </div>
     </BannerBand>
 
-    <div class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10">
+    <SectionBand
+      label="projects section"
+      content-class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10"
+    >
       <p>
         Outside work, I spend time on a few projects of my own. They give me
         room to try new ideas, build useful tools, and refine the small details
@@ -148,7 +159,7 @@ const showResumeSiteWarning = () => {
       >
         Read more
       </NuxtLink>
-    </div>
+    </SectionBand>
 
     <BannerBand
       color="#f07835"
@@ -193,7 +204,10 @@ const showResumeSiteWarning = () => {
       </svg>
     </BannerBand>
 
-    <div class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10">
+    <SectionBand
+      label="volunteering section"
+      content-class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10"
+    >
       <p>
         Outside tech, I serve as a volunteer for the
         <a
@@ -207,7 +221,7 @@ const showResumeSiteWarning = () => {
         operations, and rescue diving. My hobbies include gaming, getting my
         boating license, and working towards an advanced scuba certification.
       </p>
-    </div>
+    </SectionBand>
 
     <BannerBand
       color="#ffffff"
@@ -222,7 +236,10 @@ const showResumeSiteWarning = () => {
       />
     </BannerBand>
 
-    <div class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10">
+    <SectionBand
+      label="resume section"
+      content-class="space-y-4 px-6 py-8 text-[16px] leading-relaxed text-muted sm:px-10 sm:py-10"
+    >
       <p>
         I've kept this site minimal. If you're looking for my resume and want to
         learn more about my experience, you can find it at
@@ -237,6 +254,6 @@ const showResumeSiteWarning = () => {
         >.
       </p>
       <p>That's it, now you'll find the footer.</p>
-    </div>
+    </SectionBand>
   </div>
 </template>

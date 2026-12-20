@@ -7,18 +7,27 @@ useHead({
 </script>
 
 <template>
-  <div>
-    <hgroup class="space-y-2 border-b border-border px-6 py-8 sm:px-10 sm:py-10">
-      <h1 class="font-heading text-[32px] leading-tight font-bold tracking-[-0.5px] text-fg">
-        Projects
-      </h1>
-      <p class="text-[16px] leading-relaxed text-muted">
-        Personal tools, experiments, and open-source work I'm building outside
-        my day job.
-      </p>
-    </hgroup>
+  <div class="flex flex-1 flex-col">
+    <SectionBand
+      label="projects heading"
+      content-class="px-6 py-8 sm:px-10 sm:py-10"
+    >
+      <hgroup class="space-y-2">
+        <h1 class="font-heading text-[32px] leading-tight font-bold tracking-[-0.5px] text-fg">
+          Projects
+        </h1>
+        <p class="text-[16px] leading-relaxed text-muted">
+          Personal tools, experiments, and open-source work I'm building outside
+          my day job.
+        </p>
+      </hgroup>
+    </SectionBand>
 
-    <div class="px-6 py-8 sm:px-10 sm:py-10">
+    <SectionBand
+      label="projects list"
+      class="flex-1"
+      content-class="px-6 py-8 sm:px-10 sm:py-10"
+    >
       <ul
         class="divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface"
       >
@@ -56,6 +65,6 @@ useHead({
           </div>
         </li>
       </ul>
-    </div>
+    </SectionBand>
   </div>
 </template>

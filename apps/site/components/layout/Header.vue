@@ -11,34 +11,40 @@ const isActive = (to: string) =>
 </script>
 
 <template>
-  <header
-    class="flex h-14 w-full shrink-0 items-center justify-between gap-4 border-b border-border px-6 sm:px-10"
-  >
-    <NuxtLink
-      to="/"
-      aria-label="Home"
-      class="flex items-center transition-opacity hover:opacity-75"
+  <header class="w-full shrink-0">
+    <SectionBand
+      label="navigation bar"
+      :border-top="false"
+      :border-bottom="true"
+      :overlap-top="false"
+      content-class="flex h-14 items-center justify-between gap-4 px-6 sm:px-10"
     >
-      <span
-        class="bg-brand size-7 shrink-0 rounded-[0.25rem]"
-        aria-hidden="true"
-      />
-    </NuxtLink>
-
-    <nav aria-label="Main navigation" class="flex items-center gap-1">
       <NuxtLink
-        v-for="item in navItems"
-        :key="item.to"
-        :to="item.to"
-        class="rounded-[0.625rem] px-3 py-1.5 text-[14px] font-medium transition-colors"
-        :class="
-          isActive(item.to)
-            ? 'bg-surface-muted text-fg'
-            : 'text-muted hover:bg-surface-hover hover:text-fg'
-        "
+        to="/"
+        aria-label="Home"
+        class="flex items-center transition-opacity hover:opacity-75"
       >
-        {{ item.label }}
+        <span
+          class="bg-brand size-7 shrink-0 rounded-[0.25rem]"
+          aria-hidden="true"
+        />
       </NuxtLink>
-    </nav>
+
+      <nav aria-label="Main navigation" class="flex items-center gap-1">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="rounded-[0.625rem] px-3 py-1.5 text-[14px] font-medium transition-colors"
+          :class="
+            isActive(item.to)
+              ? 'bg-surface-muted text-fg'
+              : 'text-muted hover:bg-surface-hover hover:text-fg'
+          "
+        >
+          {{ item.label }}
+        </NuxtLink>
+      </nav>
+    </SectionBand>
   </header>
 </template>

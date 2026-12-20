@@ -4,15 +4,11 @@ import Header from '~/components/layout/Header.vue'
 </script>
 
 <template>
-  <div class="overflow-x-clip">
-    <div
-      class="mx-auto flex min-h-screen w-full max-w-[700px] flex-col border-border bg-canvas md:border-x"
-    >
-      <Header />
-      <main class="flex-1">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+  <div class="flex min-h-screen w-full flex-col overflow-x-clip bg-canvas">
+    <Header />
+    <main class="flex flex-1 flex-col">
+      <slot />
+    </main>
+    <Footer />
   </div>
 </template>
