@@ -1,12 +1,97 @@
-@import url('https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap');
-@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@latest/font/bootstrap-icons.min.css');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme inline {
+  --font-heading: 'Geist Serif', serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-fg: var(--fg);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-placeholder: var(--placeholder);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --color-sm-black: var(--canvas);
+  --color-sm-blue: var(--brand);
+  --color-sm-purple: #a855f7;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+:root {
+  --canvas: #111111;
+  --surface: #1a1a1a;
+  --surface-muted: #262626;
+  --surface-hover: #222222;
+  --fg: #fafafa;
+  --fg-inverse: #171717;
+  --muted: #a3a3a3;
+  --border: #2a2a2a;
+  --border-strong: #404040;
+  --placeholder: #737373;
+  --accent: #fafafa;
+  --brand: #008cff;
+  --danger: #ef4444;
+  --danger-bg: #261717;
+  color-scheme: dark;
+}
 
 @layer base {
-  html {
-    font-family: 'Switzer', sans-serif;
+  * {
+    @apply border-border;
   }
+
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'],
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }

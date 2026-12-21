@@ -1,34 +1,3 @@
-<template>
-  <section id="details" class="w-full">
-    <h1 class="text-2xl font-semibold text-[#111827] md:text-3xl">
-      Stefano Monolo
-    </h1>
-    <p class="mt-1 text-lg font-medium text-[#4b5563] md:text-xl">
-      I am a software engineer passionate about the web and its technologies.
-    </p>
-    <ul class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-      <li v-for="(link, key) in links" :key>
-        <a
-          v-if="link.url"
-          :href="link.url"
-          :target="link.url.startsWith('https') ? '_blank' : '_self'"
-          class="flex items-center gap-x-2 text-lg font-medium text-[#111827] underline-offset-2 hover:text-[#008cff] hover:underline md:text-xl"
-        >
-          <i :class="`bi bi-${link.icon}`" />
-          <span>{{ link.text }}</span>
-        </a>
-        <div
-          v-else
-          class="flex items-center gap-x-2 text-lg font-medium text-[#111827] md:text-xl"
-        >
-          <i :class="`bi bi-${link.icon}`" />
-          <span>{{ link.text }}</span>
-        </div>
-      </li>
-    </ul>
-  </section>
-</template>
-
 <script setup lang="ts">
 type Link = {
   icon: string
@@ -36,32 +5,74 @@ type Link = {
   text: string
 }
 
-defineComponent({ name: 'Details' })
-
 const links: Link[] = [
   {
-    icon: 'envelope',
+    icon: 'lucide:mail',
     url: 'mailto:stmonolo@gmail.com',
     text: 'stmonolo@gmail.com',
   },
   {
-    icon: 'github',
+    icon: 'bi:github',
     url: 'https://github.com/smonolo',
     text: 'smonolo',
   },
   {
-    icon: 'linkedin',
+    icon: 'bi:linkedin',
     url: 'https://www.linkedin.com/in/stemon/',
     text: 'stemon',
   },
   {
-    icon: 'link-45deg',
+    icon: 'lucide:globe',
     url: 'https://smnl.dev',
     text: 'smnl.dev',
   },
   {
-    icon: 'pin-map',
+    icon: 'lucide:map-pin',
     text: 'Milan, Italy',
   },
 ]
 </script>
+
+<template>
+  <SectionBand
+    :border-top="false"
+    :overlap-top="false"
+    content-class="px-6 py-8 sm:px-10 sm:py-10"
+  >
+    <section id="details" class="space-y-5">
+      <hgroup class="space-y-2">
+        <h1
+          class="font-heading text-[32px] leading-tight font-bold tracking-[-0.5px] text-fg"
+        >
+          Stefano Monolo
+        </h1>
+        <p class="text-[16px] leading-relaxed text-muted">
+          I am a software engineer passionate about the web and its
+          technologies.
+        </p>
+      </hgroup>
+
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px]">
+        <li v-for="link in links" :key="link.text">
+          <a
+            v-if="link.url"
+            :href="link.url"
+            :target="link.url.startsWith('https') ? '_blank' : undefined"
+            :rel="link.url.startsWith('https') ? 'noopener noreferrer' : undefined"
+            class="inline-flex items-center gap-1.5 font-mono text-[13.5px] text-fg transition-colors hover:text-brand hover:underline focus-visible:underline"
+          >
+            <Icon :name="link.icon" class="size-3.5 shrink-0 text-muted" />
+            <span>{{ link.text }}</span>
+          </a>
+          <span
+            v-else
+            class="inline-flex items-center gap-1.5 font-mono text-[13.5px] text-muted"
+          >
+            <Icon :name="link.icon" class="size-3.5 shrink-0" />
+            <span>{{ link.text }}</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </SectionBand>
+</template>

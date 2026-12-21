@@ -1,46 +1,3 @@
-<template>
-  <div class="w-full rounded-xl bg-[#f7f7f7] p-6">
-    <div
-      class="flex w-full flex-col items-start justify-between gap-2 lg:flex-row"
-    >
-      <div class="w-fit">
-        <h3 class="text-lg font-semibold text-[#111827] md:text-xl">
-          {{ position }} at
-          <a
-            :href="url"
-            target="_blank"
-            class="underline-offset-2 hover:underline"
-          >
-            {{ company }}
-          </a>
-        </h3>
-        <p class="mt-0.5 text-sm font-medium text-[#6b7280] md:text-base">
-          {{ period }} · {{ location }}
-        </p>
-      </div>
-      <ul class="flex w-fit flex-wrap items-center gap-1 md:gap-x-2">
-        <li
-          v-for="(skill, key) in skills"
-          :key
-          class="rounded-md bg-[#dddddd] px-2.5 py-0.5 text-xs font-medium text-[#111827] md:text-sm"
-        >
-          {{ skill }}
-        </li>
-      </ul>
-    </div>
-    <ul v-if="!!achievements.length" class="mt-3 flex flex-col gap-y-0.5">
-      <li
-        v-for="(achievement, key) in achievements"
-        :key="key"
-        class="flex items-start gap-x-2 text-sm text-[#4b5563] md:text-base"
-      >
-        <span class="text-[#6b7280]">•</span>
-        <p class="font-medium leading-snug">{{ achievement }}</p>
-      </li>
-    </ul>
-  </div>
-</template>
-
 <script setup lang="ts">
 export type ExperienceCardProps = {
   position: string
@@ -52,7 +9,51 @@ export type ExperienceCardProps = {
   url: string
 }
 
-defineComponent({ name: 'ExperienceCard' })
-
 defineProps<ExperienceCardProps>()
 </script>
+
+<template>
+  <li class="space-y-3 px-5 py-5">
+    <div class="space-y-1">
+      <h3 class="text-[16px] font-semibold leading-snug text-fg">
+        {{ position }} at
+        <a
+          :href="url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-0.5 underline-offset-4 hover:underline focus-visible:underline"
+        >
+          <span>{{ company }}</span>
+          <Icon name="lucide:arrow-up-right" class="size-3.5 text-muted" />
+        </a>
+      </h3>
+      <p class="font-mono text-[13px] text-muted">
+        {{ period }} · {{ location }}
+      </p>
+    </div>
+
+    <ul v-if="achievements.length" class="space-y-1.5">
+      <li
+        v-for="(achievement, key) in achievements"
+        :key="key"
+        class="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-muted"
+      >
+        <span
+          class="mt-2.25 size-1 shrink-0 rounded-full bg-border-strong"
+          aria-hidden="true"
+        />
+        <span>{{ achievement }}</span>
+      </li>
+    </ul>
+
+    <ul v-if="skills.length" class="flex flex-wrap gap-1.5 pt-1">
+      <li
+        v-for="skill in skills"
+        :key="skill"
+        class="rounded-[0.5rem] border border-border bg-surface-muted px-2 py-0.5 font-mono text-[12px] text-muted"
+      >
+        {{ skill }}
+      </li>
+    </ul>
+  </li>
+</template>

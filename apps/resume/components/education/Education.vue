@@ -1,18 +1,7 @@
-<template>
-  <section id="education">
-    <h2 class="text-xl font-semibold md:text-2xl">Education</h2>
-    <ul class="mt-4 flex flex-col gap-y-3">
-      <EducationCard v-for="(edu, key) in education" :key :="edu" />
-    </ul>
-  </section>
-</template>
-
 <script setup lang="ts">
 import EducationCard, {
   type EducationCardProps,
-} from '@/components/education/EducationCard.vue'
-
-defineComponent({ name: 'Education' })
+} from '~/components/education/EducationCard.vue'
 
 const education: EducationCardProps[] = [
   {
@@ -27,3 +16,22 @@ const education: EducationCardProps[] = [
   },
 ]
 </script>
+
+<template>
+  <SectionBand content-class="px-6 py-8 sm:px-10 sm:py-10">
+    <section id="education" class="space-y-4">
+      <h2 class="text-[18px] font-semibold tracking-tight text-fg">
+        Education
+      </h2>
+      <ul
+        class="divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface"
+      >
+        <EducationCard
+          v-for="edu in education"
+          :key="edu.school"
+          v-bind="edu"
+        />
+      </ul>
+    </section>
+  </SectionBand>
+</template>

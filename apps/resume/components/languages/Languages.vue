@@ -1,33 +1,37 @@
-<template>
-  <section id="languages">
-    <h2 class="text-xl font-semibold md:text-2xl">Languages</h2>
-    <div class="mt-4 flex flex-col gap-3 sm:flex-row">
-      <div
-        v-for="(lang, key) in languages"
-        :key="key"
-        class="w-full rounded-xl bg-[#f7f7f7] p-6 text-center"
-      >
-        <p class="text-base font-semibold text-[#111827] md:text-lg">
-          {{ lang.name }}
-        </p>
-        <p class="mt-1 text-sm font-medium text-[#6b7280]">
-          {{ lang.level }}
-        </p>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 type Language = {
   name: string
   level: string
 }
 
-defineComponent({ name: 'Languages' })
-
 const languages: Language[] = [
   { name: 'Italian', level: 'Native' },
   { name: 'English', level: 'Fluent' },
 ]
 </script>
+
+<template>
+  <SectionBand content-class="px-6 py-8 sm:px-10 sm:py-10">
+    <section id="languages" class="space-y-4">
+      <h2 class="text-[18px] font-semibold tracking-tight text-fg">
+        Languages
+      </h2>
+      <ul
+        class="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+      >
+        <li
+          v-for="lang in languages"
+          :key="lang.name"
+          class="flex items-center justify-between gap-4 px-5 py-4"
+        >
+          <span class="text-[15.5px] font-semibold text-fg">
+            {{ lang.name }}
+          </span>
+          <span class="font-mono text-[13px] text-muted">
+            {{ lang.level }}
+          </span>
+        </li>
+      </ul>
+    </section>
+  </SectionBand>
+</template>

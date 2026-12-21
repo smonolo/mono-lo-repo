@@ -1,25 +1,9 @@
-<template>
-  <section id="experience">
-    <div class="flex items-center gap-x-3">
-      <h2 class="text-xl font-semibold md:text-2xl">Experience</h2>
-      <span
-        class="h-fit rounded-md bg-[#008cff] px-2.5 py-0.5 text-xs font-medium text-white md:text-sm"
-      >
-        {{ new Date().getFullYear() - 2020 }} years
-      </span>
-    </div>
-    <div class="mt-4 flex flex-col gap-y-3">
-      <ExperienceCard v-for="(exp, key) in experience" :key :="exp" />
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import ExperienceCard, {
   type ExperienceCardProps,
-} from '@/components/experience/ExperienceCard.vue'
+} from '~/components/experience/ExperienceCard.vue'
 
-defineComponent({ name: 'Experience' })
+const yearsExperience = new Date().getFullYear() - 2020
 
 const experience: ExperienceCardProps[] = [
   {
@@ -138,3 +122,30 @@ const experience: ExperienceCardProps[] = [
   },
 ]
 </script>
+
+<template>
+  <SectionBand content-class="px-6 py-8 sm:px-10 sm:py-10">
+    <section id="experience" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <h2 class="text-[18px] font-semibold tracking-tight text-fg">
+          Experience
+        </h2>
+        <span
+          class="rounded-[0.5rem] border border-border bg-surface-muted px-2 py-0.5 font-mono text-[12px] font-medium text-fg"
+        >
+          {{ yearsExperience }} years
+        </span>
+      </div>
+
+      <ul
+        class="divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface"
+      >
+        <ExperienceCard
+          v-for="exp in experience"
+          :key="`${exp.company}-${exp.period}`"
+          v-bind="exp"
+        />
+      </ul>
+    </section>
+  </SectionBand>
+</template>

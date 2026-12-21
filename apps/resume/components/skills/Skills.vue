@@ -1,20 +1,7 @@
-<template>
-  <section id="skills">
-    <div class="flex w-full items-center justify-between gap-x-2">
-      <h2 class="text-xl font-semibold md:text-2xl">Skills</h2>
-    </div>
-    <ul class="mt-4 flex flex-col gap-y-4">
-      <SkillsSection v-for="(section, key) in sections" :key :="section" />
-    </ul>
-  </section>
-</template>
-
 <script setup lang="ts">
 import SkillsSection, {
   type SkillsSectionProps,
-} from '@/components/skills/SkillsSection.vue'
-
-defineComponent({ name: 'Skills' })
+} from '~/components/skills/SkillsSection.vue'
 
 const sections: SkillsSectionProps[] = [
   {
@@ -56,3 +43,20 @@ const sections: SkillsSectionProps[] = [
   },
 ]
 </script>
+
+<template>
+  <SectionBand content-class="px-6 py-8 sm:px-10 sm:py-10">
+    <section id="skills" class="space-y-4">
+      <h2 class="text-[18px] font-semibold tracking-tight text-fg">Skills</h2>
+      <ul
+        class="divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface"
+      >
+        <SkillsSection
+          v-for="section in sections"
+          :key="section.title"
+          v-bind="section"
+        />
+      </ul>
+    </section>
+  </SectionBand>
+</template>

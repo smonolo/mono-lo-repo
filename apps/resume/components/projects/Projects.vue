@@ -1,20 +1,7 @@
-<template>
-  <section id="projects">
-    <div class="flex items-center gap-x-3">
-      <h2 class="text-xl font-semibold md:text-2xl">Projects</h2>
-    </div>
-    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-      <ProjectsCard v-for="(project, key) in projects" :key :="project" />
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import ProjectsCard, {
   type ProjectCardProps,
-} from '@/components/projects/ProjectsCard.vue'
-
-defineComponent({ name: 'Projects' })
+} from '~/components/projects/ProjectsCard.vue'
 
 const projects: ProjectCardProps[] = [
   {
@@ -39,3 +26,20 @@ const projects: ProjectCardProps[] = [
   },
 ]
 </script>
+
+<template>
+  <SectionBand content-class="px-6 py-8 sm:px-10 sm:py-10">
+    <section id="projects" class="space-y-4">
+      <h2 class="text-[18px] font-semibold tracking-tight text-fg">Projects</h2>
+      <ul
+        class="divide-y divide-border overflow-hidden rounded-[1rem] border border-border bg-surface"
+      >
+        <ProjectsCard
+          v-for="project in projects"
+          :key="project.title"
+          v-bind="project"
+        />
+      </ul>
+    </section>
+  </SectionBand>
+</template>
