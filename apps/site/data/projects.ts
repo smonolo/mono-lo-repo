@@ -8,10 +8,10 @@ export type Project = {
 
 export const activeProjects: Project[] = [
   {
-    name: 'AIB',
+    name: 'OpenAIB',
     description: 'Independent tools for wildfire response',
     details:
-      'Home of AIB Camera and AIB SITAC: field camera and shared tactical map for wildfire response. Unofficial, open tools — not affiliated with public agencies.',
+      'The brand behind AIB Camera and AIB SITAC: a field camera and a shared tactical map for wildfire response. Independent and unofficial, not affiliated with public agencies.',
     domain: 'aib.smnl.dev',
     githubUrl: 'https://github.com/smonolo/aib-site',
   },
@@ -19,7 +19,7 @@ export const activeProjects: Project[] = [
     name: 'AIB SITAC',
     description: 'Tactical situation map for wildfires',
     details:
-      'An unofficial shared tactical map for wildfire response: timestamped marks, link-based rooms, and a scrubbable timeline. Built for operators; open to anyone.',
+      'Part of OpenAIB. An unofficial shared tactical map for wildfire response: timestamped marks, link-based rooms, and a scrubbable timeline. Built for operators; open to anyone.',
     domain: 'aib.smnl.dev/sitac',
     githubUrl: 'https://github.com/smonolo/aib-sitac',
   },
@@ -27,7 +27,7 @@ export const activeProjects: Project[] = [
     name: 'AIB Camera',
     description: 'Field camera for wildfire photos',
     details:
-      'An independent mobile field camera that burns date, time, GPS, and place into each photo. Offline-first, no account, open to anyone documenting wildfires.',
+      'Part of OpenAIB. An independent mobile field camera that burns date, time, GPS, and place into each photo. Offline-first, no account, open to anyone documenting wildfires.',
     domain: 'aib.smnl.dev/camera',
     githubUrl: 'https://github.com/smonolo/aib-camera',
   },
