@@ -11,38 +11,38 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/aib-camera/guida': {
-      redirect: { to: 'https://aib.smnl.dev/camera/guide', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/camera/guide', statusCode: 301 },
     },
     '/aib-camera/novita': {
       redirect: {
-        to: 'https://aib.smnl.dev/camera/changelog',
+        to: 'https://openaib.io/camera/changelog',
         statusCode: 301,
       },
     },
     '/aib-camera': {
-      redirect: { to: 'https://aib.smnl.dev/camera', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/camera', statusCode: 301 },
     },
     '/aib-camera/**': {
-      redirect: { to: 'https://aib.smnl.dev/camera/**', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/camera/**', statusCode: 301 },
     },
     '/aib-sitac': {
-      redirect: { to: 'https://aib.smnl.dev/sitac', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/sitac', statusCode: 301 },
     },
     '/aib-sitac/**': {
-      redirect: { to: 'https://aib.smnl.dev/sitac/**', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/sitac/**', statusCode: 301 },
     },
     '/aib-assets/**': {
-      redirect: { to: 'https://aib.smnl.dev/camera/**', statusCode: 301 },
+      redirect: { to: 'https://openaib.io/camera/**', statusCode: 301 },
     },
     '/docs/aib-camera-guida-operativa.pdf': {
       redirect: {
-        to: 'https://aib.smnl.dev/docs/aib-camera-guida-operativa.pdf',
+        to: 'https://openaib.io/docs/aib-camera-guida-operativa.pdf',
         statusCode: 301,
       },
     },
     '/docs/aib-camera-field-guide.pdf': {
       redirect: {
-        to: 'https://aib.smnl.dev/docs/aib-camera-field-guide.pdf',
+        to: 'https://openaib.io/docs/aib-camera-field-guide.pdf',
         statusCode: 301,
       },
     },

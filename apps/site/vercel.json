@@ -4,47 +4,47 @@
   "redirects": [
     {
       "source": "/aib-camera/guida",
-      "destination": "https://aib.smnl.dev/camera/guide",
+      "destination": "https://openaib.io/camera/guide",
       "permanent": true
     },
     {
       "source": "/aib-camera/novita",
-      "destination": "https://aib.smnl.dev/camera/changelog",
+      "destination": "https://openaib.io/camera/changelog",
       "permanent": true
     },
     {
       "source": "/aib-camera",
-      "destination": "https://aib.smnl.dev/camera",
+      "destination": "https://openaib.io/camera",
       "permanent": true
     },
     {
       "source": "/aib-camera/:path*",
-      "destination": "https://aib.smnl.dev/camera/:path*",
+      "destination": "https://openaib.io/camera/:path*",
       "permanent": true
     },
     {
       "source": "/aib-sitac",
-      "destination": "https://aib.smnl.dev/sitac",
+      "destination": "https://openaib.io/sitac",
       "permanent": true
     },
     {
       "source": "/aib-sitac/:path*",
-      "destination": "https://aib.smnl.dev/sitac/:path*",
+      "destination": "https://openaib.io/sitac/:path*",
       "permanent": true
     },
     {
       "source": "/aib-assets/:path*",
-      "destination": "https://aib.smnl.dev/camera/:path*",
+      "destination": "https://openaib.io/camera/:path*",
       "permanent": true
     },
     {
       "source": "/docs/aib-camera-guida-operativa.pdf",
-      "destination": "https://aib.smnl.dev/docs/aib-camera-guida-operativa.pdf",
+      "destination": "https://openaib.io/docs/aib-camera-guida-operativa.pdf",
       "permanent": true
     },
     {
       "source": "/docs/aib-camera-field-guide.pdf",
-      "destination": "https://aib.smnl.dev/docs/aib-camera-field-guide.pdf",
+      "destination": "https://openaib.io/docs/aib-camera-field-guide.pdf",
       "permanent": true
     }
   ]
