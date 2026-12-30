@@ -32,14 +32,6 @@ export const activeProjects: Project[] = [
     githubUrl: 'https://github.com/smonolo/aib-camera',
   },
   {
-    name: 'GVPCBG',
-    description: 'Civil protection association site',
-    details:
-      'Institutional website for SAFETY TEAM OdV (GVPCBG), volunteer civil protection in Busto Garolfo: photo gallery, news, and announcements editable in Sanity Studio.',
-    domain: 'gvpcbg.smnl.dev',
-    githubUrl: 'https://github.com/smonolo/gvpcbg',
-  },
-  {
     name: 'Rails',
     description: 'Web-based railway simulator',
     details:
